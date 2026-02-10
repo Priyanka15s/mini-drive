@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mini Drive | Dashboard</title>
+    <link rel="stylesheet" href="static/dashboard.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Mini Drive</h2>
+
+            <nav>
+                <a class="active">Dashboard</a>
+                <a>My Files</a>
+                <a>Shared</a>
+            </nav>
+
+            <div class="storage">
+                <p>Storage Used</p>
+                <div class="bar">
+                    <div class="used"></div>
+                </div>
+                <small>30% used</small>
+
+                <a href="/logout" class="logout">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <input type="text" placeholder="Search files...">
+
+                <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data">
+                    <label class="upload-btn">
+                        Upload
+                        <input id="fileInput" type="file" name="file" hidden>
+                    </label>
+                </form>
+            </div>
+
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone">
+                <p>Drag & drop files here or click Upload</p>
+            </div>
+
+            <!-- Files -->
+            <section class="files">
+                {% for file in files %}
+                <div class="file-card">
+                    <div class="icon">📄</div>
+                    <div class="name">{{ file.file_name }}</div>
+
+                    <div class="actions">
+                        <a href="/download/{{ file.file_name }}">⬇️</a>
+                        <a href="/delete/{{ file.file_name }}">🗑️</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Loader -->
+    <div class="loader hidden" id="loader">Uploading...</div>
+
+    <!-- JS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const dropZone = document.getElementById("dropZone");
+            const fileInput = document.getElementById("fileInput");
+            const uploadForm = document.getElementById("uploadForm");
+            const loader = document.getElementById("loader");
+
+            function showLoader() {
+                loader.classList.remove("hidden");
+            }
+
+            function uploadFile(file) {
+                showLoader();
+
+                const formData = new FormData();
+                formData.append("file", file);
+
+                fetch(uploadForm.action, {
+                    method: "POST",
+                    body: formData
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            window.location.reload();
+                        } else {
+                            throw new Error("Upload failed");
+                        }
+                    })
+                    .catch(() => {
+                        alert("Upload failed");
+                        loader.classList.add("hidden");
+                    });
+            }
+
+            // Drag over
+            dropZone.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                dropZone.style.borderColor = "#2563eb";
+            });
+
+            // Drag leave
+            dropZone.addEventListener("dragleave", () => {
+                dropZone.style.borderColor = "#cbd5e1";
+            });
+
+            // Drop
+            dropZone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                dropZone.style.borderColor = "#cbd5e1";
+
+                if (e.dataTransfer.files.length > 0) {
+                    uploadFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            // Upload button
+            fileInput.addEventListener("change", () => {
+                if (fileInput.files.length > 0) {
+                    uploadFile(fileInput.files[0]);
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

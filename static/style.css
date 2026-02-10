@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #2563eb, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Wrapper */
+.auth-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.auth-card {
+    background: rgba(222, 191, 191, 0.15);
+    /* transparent */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    padding: 40px;
+    width: 360px;
+    border-radius: 18px;
+
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+
+/* Headings */
+.auth-card h2 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.subtitle {
+    color: #e1e8f8;
+    margin-bottom: 26px;
+}
+
+/* Inputs */
+.auth-card input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Button */
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.auth-card button:hover {
+    background: #1d4ed8;
+}
+
+/* Error */
+.error {
+    color: #ef4444;
+    margin-top: 10px;
+}
+
+/* Switch */
+.switch {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.switch a {
+    color: #e1e8f8;
+    text-decoration: none;
+    font-weight: 600;
+}
